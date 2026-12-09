@@ -9,12 +9,13 @@ else
 endif
 
 .DEFAULT_GOAL := help
-.PHONY: help setup up down run verify
+.PHONY: help setup up down seed run verify
 
 help:
 	@echo setup  - создать .venv, установить зависимости и создать .env
 	@echo up     - запустить локальную БД PostgreSQL в Docker
 	@echo down   - остановить контейнер БД
+	@echo seed   - создать таблицы, администратора и демо-каталог
 	@echo run    - запустить приложение локально
 	@echo verify - выполнить локальные проверки
 
@@ -29,6 +30,9 @@ up:
 
 down:
 	docker compose down
+
+seed:
+	$(PY) -m app.seed --demo
 
 run:
 	$(PY) -m app
